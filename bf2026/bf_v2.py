@@ -1,4 +1,6 @@
-import lib
+import lib, os
+LABEL = os.environ.get("LINK_LABEL", "Link in the caption")
+ONLY = os.environ.get("ONLY")
 lib.BRAND = "/home/claude/v2/assets"
 from PIL import Image, ImageDraw
 from lib import *
@@ -10,6 +12,8 @@ def fit(txt, size, weight, maxw):
     return font(size, weight), size
 
 def post(band, band_sub, tag, hook, prices, note, deadline, url, out):
+    if ONLY and ONLY not in out: return None
+    out = os.environ.get("OUT_DIR", "") + os.path.basename(out).replace(".png", os.environ.get("EXT", ".png")) if os.environ.get("OUT_DIR") else out
     img = Image.new("RGBA", (W, H), L_BG); d = ImageDraw.Draw(img)
     # Black Friday banner
     d.rectangle([0, 0, W, 230], fill=D_BG)
@@ -41,11 +45,11 @@ def post(band, band_sub, tag, hook, prices, note, deadline, url, out):
     fy = H - 250
     d.line([M, fy, W - M, fy], fill=L_LINE, width=2)
     draw_text(d, (M, fy + 70), "Book a 30 minute marketing review", fit("Book a 30 minute marketing review", 50, 800, CW)[0], L_INK)
-    draw_text(d, (M, fy + 118), "Link in the caption", font(34, 600), L_MUTED)
+    draw_text(d, (M, fy + 118), LABEL, font(34, 600), L_MUTED)
     lg = logo(230, "light"); paste(img, lg, M, H - 64 - lg.height)
     uf, _ = fit(url, 34, 700, CW - 270)
     draw_text(d, (W - M, H - 64 - lg.height / 2 + 12), url, uf, L_INK, anchor="rs")
-    img.convert("RGB").save(out)
+    img.convert("RGB").save(out, quality=92)
     return y
 
 DL = "Ends Mon, Nov 30, 11:59 PM CT"
