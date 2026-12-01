@@ -84,8 +84,26 @@ def split_aligned(take, align_path):
     for ln in lines:
         a = pos; b = pos + len(ln) - 1
         bounds.append((st[a], en[b])); pos = b + 2          # lines are joined with one space
-    cuts = [int((bounds[k][1] + bounds[k + 1][0]) / 2 * SR) for k in range(len(lines) - 1)]
-    start = max(0, int((bounds[0][0] - 0.03) * SR)); end = min(len(take), int((bounds[-1][1] + 0.3) * SR))
+    # The character timings can lag the audio by a few hundred ms, so never cut on them directly:
+    # snap each boundary to the middle of the nearest real pause (quiet run of 80 ms or more).
+    env = envelope(take); quiet = env < 0.006; n = len(take); runs, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]: j += 1
+            if j - i >= int(.08 * SR): runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    cuts = []
+    for k in range(len(lines) - 1):
+        b = (bounds[k][1] + bounds[k + 1][0]) / 2 * SR
+        near = [r for r in runs if abs((r[0] + r[1]) / 2 - b) < 0.8 * SR and (not cuts or r[0] > cuts[-1])]
+        r = min(near, key=lambda r: min(abs(r[0] - b), abs(r[1] - b)) - 0.5 * (r[1] - r[0])) if near else None
+        cuts.append((r[0] + r[1]) // 2 if r else int(b))
+        if not r: print('WARNING: no pause found near boundary', k, 'cut at timing marker')
+    idx = np.where(env > 0.004)[0]
+    start = max(0, idx[0] - int(.02 * SR)); end = min(n, idx[-1] + int(.25 * SR))
     edges = [start] + cuts + [end]
     segs = [take[edges[k]:edges[k + 1]].copy() for k in range(len(lines))]
     f = int(0.012 * SR)
