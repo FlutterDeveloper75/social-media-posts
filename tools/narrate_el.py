@@ -112,7 +112,7 @@ def build(cfg, take_path, out_wav, out_warp, pad=0.25, hold=1.6):
     voice *= 0.12 / (np.sqrt(np.mean(sp ** 2)) + 1e-9)
     inv = lambda t_orig: float(np.interp(t_orig, [k[1] for k in knots], [k[0] for k in knots]))
     fx = np.zeros(n)
-    for at, kind in cfg.get('sfx', []):
+    for at, kind in ([] if os.environ.get('NO_SFX') else cfg.get('sfx', [])):
         s = SFX[kind](); i = int(inv(at) * SR); j = min(n, i + len(s)); fx[i:j] += s[: j - i]
     music = bed(total + 0.2, bpm=90, hats=False).astype(float) / 32767
     music = np.resize(music, n)
