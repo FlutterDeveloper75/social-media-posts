@@ -1,0 +1,37 @@
+[
+ {
+  "scene": "s1",
+  "i": 0,
+  "file": "v_0.wav",
+  "text": "Before a customer calls you, the decision is already made.",
+  "dur": 3.549
+ },
+ {
+  "scene": "s2",
+  "i": 0,
+  "file": "v_1.wav",
+  "text": "Seventy-three percent of local searches start on a phone.",
+  "dur": 3.4
+ },
+ {
+  "scene": "s4",
+  "i": 0,
+  "file": "v_2.wav",
+  "text": "And seventy-four percent only care about reviews from the last three months.",
+  "dur": 4.195
+ },
+ {
+  "scene": "s7",
+  "i": 0,
+  "file": "v_3.wav",
+  "text": "In our view, the fix is showing up. Current and consistent, every week.",
+  "dur": 5.145
+ },
+ {
+  "scene": "s8",
+  "i": 0,
+  "file": "v_4.wav",
+  "text": "Want more customers finding you? Book a thirty minute review.",
+  "dur": 3.384
+ }
+]

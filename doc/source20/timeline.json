@@ -1,0 +1,72 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 3.6,
+   "frames": 108
+  },
+  {
+   "id": "s2",
+   "start": 3.6,
+   "dur": 3.4667,
+   "frames": 104
+  },
+  {
+   "id": "s4",
+   "start": 7.0667,
+   "dur": 4.2667,
+   "frames": 128
+  },
+  {
+   "id": "s7",
+   "start": 11.3333,
+   "dur": 5.2333,
+   "frames": 157
+  },
+  {
+   "id": "s8",
+   "start": 16.5667,
+   "dur": 4.9667,
+   "frames": 149
+  }
+ ],
+ "caps": [
+  {
+   "scene": "s1",
+   "file": "v_0.wav",
+   "text": "Before a customer calls you, the decision is already made.",
+   "start": 0.05,
+   "end": 3.599
+  },
+  {
+   "scene": "s2",
+   "file": "v_1.wav",
+   "text": "Seventy-three percent of local searches start on a phone.",
+   "start": 3.68,
+   "end": 7.08
+  },
+  {
+   "scene": "s4",
+   "file": "v_2.wav",
+   "text": "And seventy-four percent only care about reviews from the last three months.",
+   "start": 7.147,
+   "end": 11.342
+  },
+  {
+   "scene": "s7",
+   "file": "v_3.wav",
+   "text": "In our view, the fix is showing up. Current and consistent, every week.",
+   "start": 11.413,
+   "end": 16.558
+  },
+  {
+   "scene": "s8",
+   "file": "v_4.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 16.647,
+   "end": 20.031
+  }
+ ],
+ "total": 21.533
+}
