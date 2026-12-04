@@ -15,8 +15,12 @@ from audio import bed
 SR = 44100
 
 
+TEMPO = float(os.environ.get('TEMPO', '1.0'))   # pitch-preserving speed-up, e.g. 1.06
+
+
 def load(p):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+    af = ['-af', f'atempo={TEMPO}'] if TEMPO != 1.0 else []
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p] + af + ['-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).astype(np.float64)
 
@@ -79,7 +83,8 @@ SFX = {'whoosh': whoosh, 'pop': pop, 'click': click, 'chime': chime, 'tick': lam
 def split_aligned(take, align_path):
     """Cut exactly between lines using ElevenLabs character timings (with-timestamps endpoint)."""
     j = json.load(open(align_path)); al = j['alignment']; lines = j['lines']
-    st, en = al['character_start_times_seconds'], al['character_end_times_seconds']
+    st = [x / TEMPO for x in al['character_start_times_seconds']]
+    en = [x / TEMPO for x in al['character_end_times_seconds']]
     pos, bounds = 0, []
     for ln in lines:
         a = pos; b = pos + len(ln) - 1
