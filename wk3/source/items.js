@@ -589,6 +589,87 @@ function regularsItem(link, endLine) {
 }
 ITEMS['fb-restaurant-regulars'] = regularsItem('Link in the caption', "So, could you email your regulars today? The link's in the caption.");
 ITEMS['ig-restaurant-regulars'] = regularsItem('Link in bio', "So, could you email your regulars today? The link's in our bio.");
+ITEMS['f5-hook3'] = (() => {
+  const caps = [[0.05, 2.9, "Is your marketing actually bringing in calls? Ask three questions."], [3.0, 7.9, "First, which calls this month came from it?"], [8.0, 12.9, "Second, are your hours the same on Google, Apple Maps, and Yelp?"], [13.0, 18.4, "Third, who's replying to your reviews?"], [18.5, 22.7, "Can't answer one? Start there."], [22.8, 26.5, "Want more customers finding you? Book a 30 minute review."]];
+  const D = 27;
+  const cards = [
+    { a: 3.0, y: 330, n: '1', icon: 'phone', q: 'Which calls this month came from your marketing?' },
+    { a: 8.0, y: 680, n: '2', icon: 'pin', q: 'Are your hours and service area the same on Google, Apple Maps and Yelp?' },
+    { a: 13.0, y: 1030, n: '3', icon: 'chat', q: 'Who replies to your reviews?' }
+  ];
+  return {
+    w: 1080, h: 1920, dur: D, logo: { x: 90, y: 1650, w: 340, dark: false },
+    draw(t) {
+      const th = TH(false);
+      let s = defs() + flatBg(t) + `<rect x="0" y="0" width="${W * t / D}" height="8" fill="${C.red}"/>` + chip(90, 70, 'FOR HVAC AND SERVICE BUSINESSES', 1);
+      const tin = 1, tout = 1 - seg(t, 2.4, 3.0);
+      if (tout > 0) s += `<g opacity="${tin * tout}" transform="translate(0 ${(1 - tin) * 40})">${bar(90, 520)}${HL(90, 650, 'Is your marketing [[bringing in calls?]]', 900, { size: 104, lh: 1.12, sweep: 1 }).svg}</g>`;
+      const cardsOp = 1 - seg(t, 18.1, 18.9);
+      let d = '';
+      cards.forEach(c => {
+        const p = back(seg(t, c.a, c.a + .7)), vis = eo(seg(t, c.a, c.a + .4));
+        if (vis <= 0) return;
+        const active = t >= c.a && t < c.a + 5;
+        const sc = active ? 1.02 : 1;
+        const cxm = 540, cym = c.y + 150;
+        d += `<g opacity="${vis}" transform="translate(${(1 - p) * 420} 0)"><g transform="translate(${cxm} ${cym}) scale(${sc}) translate(${-cxm} ${-cym})">`;
+        d += `<rect x="90" y="${c.y}" width="900" height="300" rx="34" fill="#fff" stroke="${active ? C.red : C.lLine}" stroke-width="${active ? 6 : 3}"/>`;
+        d += T(140, c.y + 215, c.n, { size: 170, weight: 800, fill: C.redText, op: .95 });
+        d += TL(300, c.y + 108, c.q, 520, { size: 38, weight: 700, fill: th.fg, lh: 1.25 }).svg;
+        d += ic(c.icon, 868, c.y + 36, 72, C.ink, 1.8);
+        d += '</g></g>';
+      });
+      s += `<g opacity="${cardsOp}">${d}</g>`;
+      const so = eo(seg(t, 18.5, 19.1)) * (1 - seg(t, 22.1, 22.6));
+      if (so > 0) s += `<g opacity="${so}" transform="translate(0 ${(1 - so) * 30})">${bar(90, 600)}${HL(90, 730, "Can't answer one? [[Start there.]]", 900, { size: 88, lh: 1.15, sweep: eo(seg(t, 18.9, 19.7)) }).svg}</g>`;
+      s += endBlock(t, 22.8, th, 'Which one could you not answer today?', 'Book your 30 minute review', 'platsera.com/growth', 640, '');
+      s += caption(t, caps, 1480, { size: 46, fill: th.fg });
+      return s;
+    }
+  };
+})();
+
+
+
+function regularsHook3() {
+  const link = '', endLine = 'Want more guests coming back? Book a 30 minute review.';
+  const D = 20;
+  const caps = [
+    [0.05, 4.0, "January's almost here. Will your regulars come back?"],
+    [4.2, 9.0, "Give them a reason. One friendly email a month keeps you in their inbox."],
+    [9.2, 13.5, "On our Local plan, we write it for you. You run the kitchen."],
+    [13.7, 19.5, endLine]
+  ];
+  return {
+    w: 1080, h: 1920, dur: D, logo: { x: 90, y: 1650, w: 340, dark: false },
+    draw(t) {
+      const th = TH(false);
+      let s = defs() + flatBg(t) + `<rect x="0" y="0" width="${W * t / D}" height="8" fill="${C.red}"/>` + chip(90, 70, 'FOR RESTAURANT OWNERS', 1);
+      const sc = (a, b) => (a <= 0.05 ? 1 : eo(seg(t, a, a + .5))) * (1 - seg(t, b - .4, b));
+      let o = sc(0, 4.1);
+      if (o > 0) {
+        const r = HL(90, 560, 'January is almost here. [[Will your regulars come back?]]', 900, { size: 100, lh: 1.12, sweep: 1 });
+        s += `<g opacity="${o}">${bar(90, 430)}${r.svg}${ic('calendar', 90, 560 + r.h + 60, 200, C.ink, 1.4)}${T(190, 560 + r.h + 225, 'JAN', { size: 50, weight: 800, fill: C.redText, anchor: 'middle' })}</g>`;
+      }
+      o = sc(4.2, 9.1);
+      if (o > 0) {
+        const r = HL(90, 600, 'One friendly email a month [[keeps you in their inbox.]]', 900, { size: 84, lh: 1.15, sweep: eo(seg(t, 4.7, 5.6)) });
+        const mi = back(seg(t, 5.2, 6.0));
+        s += `<g opacity="${o}">${bar(90, 470)}${r.svg}<g opacity="${clamp(mi)}" transform="translate(0 ${(1 - mi) * 40})">${ic('mail', 90, 600 + r.h + 70, 200, C.ink, 1.4)}</g></g>`;
+      }
+      o = sc(9.2, 13.6);
+      if (o > 0) {
+        const r = HL(90, 640, 'We write it. [[You run the kitchen.]]', 900, { size: 92, lh: 1.15, sweep: eo(seg(t, 9.7, 10.6)) });
+        s += `<g opacity="${o}">${bar(90, 510)}${r.svg}${T(90, 640 + r.h + 40, 'Included in our Local plan.', { size: 44, weight: 500, fill: C.redText })}</g>`;
+      }
+      s += endBlock(t, 13.7, th, 'When did your regulars last hear from you?', 'Book your 30 minute review', 'platsera.com/growth', 640, link);
+      s += caption(t, caps, 1480, { size: 46, fill: th.fg });
+      return s;
+    }
+  };
+}
+ITEMS['reg3'] = regularsHook3();
+
 /* ---------- LinkedIn carousel c1: five handoffs (7 slides, 1080 x 1350) ---------- */
 const CHIP_C = 'AUTOMATION FOR OPERATIONS TEAMS';
 function slideShell(chipText, body, idx, total) {

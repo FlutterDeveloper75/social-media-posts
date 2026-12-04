@@ -125,8 +125,12 @@ function endBlock(t, a, th, q, cta, url, yq = 640, link = 'Link in the caption')
   const by = yq + r.h + 60;
   s += `<rect x="90" y="${by}" width="900" height="124" rx="62" fill="${C.red}"/>`;
   s += T(540, by + 78, cta, { size: 42, weight: 700, fill: '#000', anchor: 'middle' });
-  s += T(90, by + 206, link, { size: 40, weight: 700, fill: th.fg });
-  s += T(90, by + 264, url, { size: 36, weight: 600, fill: th.dark ? C.amber : C.redText });
+  if (link) {
+    s += T(90, by + 206, link, { size: 40, weight: 700, fill: th.fg });
+    s += T(90, by + 264, url, { size: 36, weight: 600, fill: th.dark ? C.amber : C.redText });
+  } else {
+    s += T(540, by + 200, url, { size: 40, weight: 700, fill: th.dark ? C.amber : C.redText, anchor: 'middle' });
+  }
   return s + '</g>';
 }
 
