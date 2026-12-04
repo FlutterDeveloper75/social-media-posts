@@ -201,10 +201,10 @@ ITEMS['l5-one-handoff'] = (() => {
     w: 1080, h: 1920, dur: D, logo: { x: 90, y: 1650, w: 340, dark: false },
     draw(t) {
       const th = TH(false);
-      let s = defs() + flatBg(t) + vtop(t, D, 'AUTOMATION FOR OPERATIONS TEAMS', C.red);
-      const tin = eo(seg(t, .2, 1)), tout = 1 - seg(t, 2.9, 3.6);
+      let s = defs() + flatBg(t) + `<rect x="0" y="0" width="${W * t / D}" height="8" fill="${C.red}"/>` + chip(90, 70, 'AUTOMATION FOR OPERATIONS TEAMS', 1);
+      const tin = 1, tout = 1 - seg(t, 2.9, 3.6);
       if (tout > 0) {
-        const r = HL(90, 650, 'Start with [[one handoff.]]', 900, { size: 100, lh: 1.15, sweep: eo(seg(t, .9, 1.7)) });
+        const r = HL(90, 650, 'Start with [[one handoff.]]', 900, { size: 100, lh: 1.15, sweep: 1 });
         s += `<g opacity="${tin * tout}" transform="translate(0 ${(1 - tin) * 40})">${bar(90, 520)}${r.svg}${T(90, 650 + r.h + 30, 'Fix it. Then fix the next.', { size: 48, weight: 500, fill: C.redText })}</g>`;
       }
       const da = eo(seg(t, 2.8, 3.6)) * (1 - seg(t, 18.4, 19.1));
@@ -255,7 +255,7 @@ ITEMS['l5-one-handoff'] = (() => {
         s += `<g opacity="${na}">${d}</g>`;
       }
       s += caption(t, [[3.4, 8.9, '1. Pick the handoff your team retypes.'], [9.3, 13.9, '2. Build it around the systems you already have.'], [14.3, 18.4, '3. Let it run.'], [19.5, 23.5, '4. Then pick the next one.']], 1510, { fill: th.fg });
-      s += endBlock(t, 23.9, th, 'Which single handoff costs your team the most time each week?', 'Book a free technology review', 'platsera.com/contact', 560);
+      s += endBlock(t, 23.9, th, 'Which single handoff costs your team the most time each week?', 'Book a free technology review', 'platsera.com/contact', 560, '');
       return s;
     }
   };
