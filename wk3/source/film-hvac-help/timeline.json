@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Too busy to post? Your customers still check.",
+   "start": 0.05,
+   "end": 2.937
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "Snap one photo on the job and send it to us.",
+   "start": 2.977,
+   "end": 5.649
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "We turn it into posts and put them out every week.",
+   "start": 5.689,
+   "end": 8.421
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "So when a neighbor's heat quits at night, your page looks busy and ready.",
+   "start": 8.461,
+   "end": 12.381
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "And they know who to call.",
+   "start": 12.421,
+   "end": 14.015
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 14.055,
+   "end": 17.234
+  }
+ ],
+ "total": 18.933333333333334
+}
