@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Dinner tonight? Your page might decide.",
+   "start": 0.05,
+   "end": 2.394
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "A family can't pick a place, so they scroll.",
+   "start": 2.434,
+   "end": 5.552
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "One spot last posted in August.",
+   "start": 5.592,
+   "end": 7.841
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "The other posted tonight's special an hour ago.",
+   "start": 7.881,
+   "end": 10.63
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "Guess who gets the table.",
+   "start": 10.67,
+   "end": 12.189
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 12.229,
+   "end": 15.645
+  }
+ ],
+ "total": 17.333333333333332
+}
