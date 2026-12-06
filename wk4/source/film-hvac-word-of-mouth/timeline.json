@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "A neighbor recommends you. Then your page decides.",
+   "start": 0.05,
+   "end": 3.255
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "She looks you up before she calls.",
+   "start": 3.375,
+   "end": 5.261
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "Your last post? Last winter.",
+   "start": 5.381,
+   "end": 7.525
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "The other shop posted a finished job this week.",
+   "start": 7.645,
+   "end": 9.949
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "Guess who gets the call.",
+   "start": 10.069,
+   "end": 11.474
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 11.594,
+   "end": 14.893
+  }
+ ],
+ "total": 16.5
+}
