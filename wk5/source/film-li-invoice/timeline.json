@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Why doesn't your invoice match the order?",
+   "start": 0.05,
+   "end": 2.287
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "Typed into the E R P. Typed again into billing.",
+   "start": 2.407,
+   "end": 5.999
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "One digit slips. The customer pays less.",
+   "start": 6.119,
+   "end": 9.174
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "Finding it takes an afternoon.",
+   "start": 9.294,
+   "end": 11.211
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "We connect your systems. The number's typed once.",
+   "start": 11.331,
+   "end": 14.413
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want to see where your handoffs break? Book a free technology review.",
+   "start": 14.533,
+   "end": 18.147
+  }
+ ],
+ "total": 19.733333333333334
+}

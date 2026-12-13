@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Post the special before lunch. Not after.",
+   "start": 0.05,
+   "end": 2.971
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "Ten thirty. The deli posts today's soup.",
+   "start": 3.091,
+   "end": 6.048
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "Eleven forty-five. Someone's picking lunch.",
+   "start": 6.168,
+   "end": 9.047
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "She sees the soup. She grabs her coat.",
+   "start": 9.167,
+   "end": 11.395
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "Noon. The first bowl goes out.",
+   "start": 11.515,
+   "end": 13.843
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 13.963,
+   "end": 17.385
+  }
+ ],
+ "total": 19.0
+}

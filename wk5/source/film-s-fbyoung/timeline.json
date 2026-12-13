@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Think Facebook is just for young people?",
+   "start": 0.05,
+   "end": 2.135
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "Morning coffee in Schaumburg. She scrolls.",
+   "start": 2.255,
+   "end": 5.238
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "A local shop posted a finished job. She likes it.",
+   "start": 5.358,
+   "end": 8.519
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "Three weeks later, her furnace quits.",
+   "start": 8.639,
+   "end": 11.167
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "She remembers the shop.",
+   "start": 11.287,
+   "end": 12.793
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 12.913,
+   "end": 16.385
+  }
+ ],
+ "total": 18.0
+}
