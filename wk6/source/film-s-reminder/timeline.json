@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Do your past customers remember you?",
+   "start": 0.05,
+   "end": 2.218
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "New Year's week in Wheaton. The shop posts a filter reminder.",
+   "start": 2.338,
+   "end": 6.2
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "She sees it. Her filter is overdue.",
+   "start": 6.32,
+   "end": 8.925
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "She messages the shop about a tune-up.",
+   "start": 9.045,
+   "end": 11.241
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "Nobody chased her. The shop just stayed in view.",
+   "start": 11.361,
+   "end": 14.324
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 14.444,
+   "end": 17.966
+  }
+ ],
+ "total": 19.566666666666666
+}

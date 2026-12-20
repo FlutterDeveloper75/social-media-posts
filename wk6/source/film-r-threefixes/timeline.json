@@ -1,0 +1,40 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "What would we fix on your page?",
+   "start": 0.05,
+   "end": 1.775
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "A made-up cafe in Logan Square. Old hours. A dark photo.",
+   "start": 1.895,
+   "end": 6.503
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "Three fixes. Right hours. A bright photo. Today's special.",
+   "start": 6.623,
+   "end": 11.109
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "A guest checks her phone. She walks in.",
+   "start": 11.229,
+   "end": 13.845
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 13.965,
+   "end": 17.27
+  }
+ ],
+ "total": 18.866666666666667
+}
