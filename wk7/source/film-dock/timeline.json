@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Your order changed. Did the dock hear?",
+   "start": 0.05,
+   "end": 2.359
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "At two, a customer raises it to sixty cases.",
+   "start": 2.479,
+   "end": 5.913
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "The ERP knows. The shipping spreadsheet doesn't.",
+   "start": 6.033,
+   "end": 9.196
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "So the warehouse picks forty.",
+   "start": 9.316,
+   "end": 11.137
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "The truck leaves twenty cases short.",
+   "start": 11.257,
+   "end": 13.466
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Which spreadsheet sits between two of your systems? Book a free technology review.",
+   "start": 13.586,
+   "end": 18.474
+  }
+ ],
+ "total": 19.966666666666665
+}

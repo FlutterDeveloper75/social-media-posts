@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Who posts when your nephew's back at school?",
+   "start": 0.05,
+   "end": 2.201
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "He left after Thanksgiving.",
+   "start": 2.321,
+   "end": 3.932
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "So did the page.",
+   "start": 4.052,
+   "end": 5.324
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "It's January. It still says happy Thanksgiving.",
+   "start": 5.444,
+   "end": 8.712
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "So give it an owner. One job photo a week.",
+   "start": 8.832,
+   "end": 12.108
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 12.228,
+   "end": 15.487
+  }
+ ],
+ "total": 17.0
+}

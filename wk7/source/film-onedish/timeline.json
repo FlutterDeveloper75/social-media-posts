@@ -1,0 +1,47 @@
+{
+ "caps": [
+  {
+   "i": 0,
+   "file": "v0.wav",
+   "text": "Nothing to post this week?",
+   "start": 0.05,
+   "end": 1.389
+  },
+  {
+   "i": 1,
+   "file": "v1.wav",
+   "text": "Start with just one dish.",
+   "start": 1.509,
+   "end": 3.174
+  },
+  {
+   "i": 2,
+   "file": "v2.wav",
+   "text": "Monday, the chilies. Tuesday, the cook. Wednesday, the bowl.",
+   "start": 3.294,
+   "end": 7.826
+  },
+  {
+   "i": 3,
+   "file": "v3.wav",
+   "text": "Thursday, the regular who orders it.",
+   "start": 7.946,
+   "end": 10.136
+  },
+  {
+   "i": 4,
+   "file": "v4.wav",
+   "text": "Friday, the invite. One dish filled your whole week.",
+   "start": 10.256,
+   "end": 14.052
+  },
+  {
+   "i": 5,
+   "file": "v5.wav",
+   "text": "Want more customers finding you? Book a thirty minute review.",
+   "start": 14.172,
+   "end": 17.232
+  }
+ ],
+ "total": 18.733333333333334
+}
