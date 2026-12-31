@@ -47,6 +47,8 @@ def prep(k):
     open(d + '/split.py', 'w').write(sp)
     mx = fix_paths(open(f'{ROOT}/wk6/source/film-s-reminder/mix.py').read(), d); open(d + '/mix.py', 'w').write(mx)
     subprocess.run([sys.executable, 'split.py', f'{AUD}/{k}.mp3', '1.4' if k == 't10' else '1.6'], cwd=d, check=True); subprocess.run([sys.executable, 'mix.py'], cwd=d, check=True)
+    # The voice take spells it H-vac so it is said as a word; the screen keeps HVAC.
+    tl = open(d + '/timeline.json').read().replace('H-vac', 'HVAC'); open(d + '/timeline.json', 'w').write(tl)
     if k == 't10': return
     src = ROOT + '/' + SRC[k][0]; s = open(src + '/film.py').read()
     if k in ('t01', 't02', 't03', 't04', 't06', 't07'):
