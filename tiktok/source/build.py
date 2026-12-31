@@ -46,7 +46,7 @@ def prep(k):
     sp = fix_paths(open(f'{ROOT}/wk6/source/film-s-reminder/split.py').read(), d).replace("open('timeline.json','w')", f"open({d + '/timeline.json'!r},'w')")
     open(d + '/split.py', 'w').write(sp)
     mx = fix_paths(open(f'{ROOT}/wk6/source/film-s-reminder/mix.py').read(), d); open(d + '/mix.py', 'w').write(mx)
-    subprocess.run([sys.executable, 'split.py', f'{AUD}/{k}.mp3', '1.6'], cwd=d, check=True); subprocess.run([sys.executable, 'mix.py'], cwd=d, check=True)
+    subprocess.run([sys.executable, 'split.py', f'{AUD}/{k}.mp3', '1.4' if k == 't10' else '1.6'], cwd=d, check=True); subprocess.run([sys.executable, 'mix.py'], cwd=d, check=True)
     if k == 't10': return
     src = ROOT + '/' + SRC[k][0]; s = open(src + '/film.py').read()
     if k in ('t01', 't02', 't03', 't04', 't06', 't07'):
@@ -74,10 +74,10 @@ def prep(k):
         s = sub1(s, 'cs(1) + 2.3, 0.3', f"cs(1) + {word(k, 1, 'Old')}, 0.3"); s = sub1(s, 'cs(1) + 3.45, 0.3', f"cs(1) + {word(k, 1, 'A dark')}, 0.3")
         s = sub1(s, 'cs(2) + 1.15, cs(2) + 2.2, cs(2) + 3.2', f"cs(2) + {word(k, 2, 'Right')}, cs(2) + {word(k, 2, 'A bright')}, cs(2) + {word(k, 2, 'Today')}")
     if k == 't09':
+        s = sub1(s, "'December'", "'January'")
         kd = d + '/kit'; os.makedirs(kd, exist_ok=True)
         open(kd + '/film.py', 'w').write(fix_paths(open(ROOT + '/wk3/source/film-dec8/film.py').read(), d))
         s = s.replace("'/home/claude/film8'", repr(kd))
-        s = sub1(s, "    import film as K", "    import film as K") if False else s
     s = re.sub(r"/tmp/(still|f8|f9)_\{tt\}\.png", d + '/still_{tt}.png', s)
     open(d + '/story.py', 'w').write(s)
 
